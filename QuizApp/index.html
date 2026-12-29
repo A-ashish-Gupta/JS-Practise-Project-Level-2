@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>QuizMaster - Test Your Knowledge</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- HEADER -->
+      <header class="header">
+        <a href="#" id="QuizMasterLogo" class="logo">
+          <span class="logo-icon">Q</span>
+          <span>QuizMaster</span>
+        </a>
+
+        <nav class="navbar">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+        </nav>
+      </header>
+
+      <!-- QUIZ SECTION -->
+
+      <!-- HOME PAGE -->
+      <main>
+        <section class="home-section" id="homeSection">
+          <div class="hero-content">
+            <span class="hero-tag"> 🚀 Challenge Your Brain </span>
+
+            <h1>
+              Test Your Knowledge.
+              <span>Challenge Yourself.</span>
+            </h1>
+
+            <p class="hero-description">
+              Ready to test what you know? Explore interesting questions,
+              challenge your thinking, and discover how much you really know.
+            </p>
+
+            <div class="hero-buttons">
+              <button class="start-btn" id="startQuizBtn">
+                START QUIZ
+                <span>→</span>
+              </button>
+            </div>
+
+            <div class="quiz-info">
+              <div class="info-item">
+                <span class="info-icon">📝</span>
+                <div>
+                  <h3>10</h3>
+                  <p>Questions</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <span class="info-icon">⏱️</span>
+                <div>
+                  <h3>60 Sec</h3>
+                  <p>Time Limit</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <span class="info-icon">🏆</span>
+                <div>
+                  <h3>100%</h3>
+                  <p>Your Goal</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="visual-card">
+              <div class="visual-icon">🧠</div>
+
+              <h2>Think Fast.</h2>
+
+              <p>Learn Something New Every Day.</p>
+
+              <div class="visual-decoration">
+                <span>?</span>
+                <span>✓</span>
+                <span>✦</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- quiz section -->
+        <section class="quiz-section" id="quizSection" hidden>
+          <div class="quiz-card">
+            <div class="quiz-header">
+              <h2>Quiz Time!</h2>
+
+              <div class="quiz-meta">
+                <span>
+                  Question
+                  <strong id="currentQuestion">1</strong> /
+                  <strong id="totalQuestions">10</strong>
+                </span>
+
+                <span class="timer" id="timer"> ⏱️ 60s </span>
+              </div>
+            </div>
+
+            <!-- PROGRESS -->
+            <div class="progress-container">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- QUESTION -->
+            <div class="question-container">
+              <span class="question-label">YOUR QUESTION</span>
+
+              <h2 id="questionText">
+                What is the correct way to declare a variable in JavaScript?
+              </h2>
+            </div>
+
+            <!-- OPTIONS -->
+            <div class="options-container" id="optionsContainer">
+              <button class="option" data-option="0">
+                <span class="option-letter">A</span>
+                <span class="option-text">var name = "John";</span>
+              </button>
+
+              <button class="option" data-option="1">
+                <span class="option-letter">B</span>
+                <span class="option-text">variable name = "John";</span>
+              </button>
+
+              <button class="option" data-option="2">
+                <span class="option-letter">C</span>
+                <span class="option-text">v name = "John";</span>
+              </button>
+
+              <button class="option" data-option="3">
+                <span class="option-letter">D</span>
+                <span class="option-text">declare name = "John";</span>
+              </button>
+            </div>
+
+            <!-- QUIZ FOOTER -->
+            <div class="quiz-footer">
+              <p id="instruction">Select an answer to continue.</p>
+
+              <button class="next-btn" id="nextBtn">
+                Next Question →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RESULT SECTION -->
+        <section class="result-section" id="resultSection" hidden>
+          <div class="result-card">
+            <div class="result-icon">🏆</div>
+
+            <h1>Quiz Completed!</h1>
+
+            <p>Congratulations! Here is your performance.</p>
+
+            <div class="score-circle">
+              <h2 id="finalScore">0/10</h2>
+              <span>Your Score</span>
+            </div>
+
+            <div class="result-stats">
+              <div>
+                <h3 id="correctAnswers">0</h3>
+                <p>Correct</p>
+              </div>
+
+              <div>
+                <h3 id="wrongAnswers">0</h3>
+                <p>Incorrect</p>
+              </div>
+
+              <div>
+                <h3 id="finalPercentage">0%</h3>
+                <p>Accuracy</p>
+              </div>
+            </div>
+
+            <button class="restart-btn" id="restartBtn">Play Again ↻</button>
+          </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+          <div class="section-heading">
+            <span>WHY QUIZMASTER?</span>
+            <h2>Learn. Play. Improve.</h2>
+            <p>
+              A simple way to test your knowledge and improve your thinking
+              skills.
+            </p>
+          </div>
+
+          <div class="features-container">
+            <div class="feature-card">
+              <span>🎯</span>
+              <h3>Test Yourself</h3>
+              <p>Challenge your knowledge with interesting questions.</p>
+            </div>
+
+            <div class="feature-card">
+              <span>⚡</span>
+              <h3>Beat The Clock</h3>
+              <p>Answer questions before the timer runs out.</p>
+            </div>
+
+            <div class="feature-card">
+              <span>📊</span>
+              <h3>Track Results</h3>
+              <p>Check your score and measure your performance.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p>© 2026 QuizMaster. Built with ❤️ using JavaScript.</p>
+      </footer>
+    </div>
+  </body>
+</html>

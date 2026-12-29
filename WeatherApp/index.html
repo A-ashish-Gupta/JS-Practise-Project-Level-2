@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weatherly - Weather App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo">
+          <span class="logo-icon">🌤️</span>
+          <h1>Weatherly</h1>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle">
+          <span id="themeIcon">☀️</span>
+          <span id="themeText">Light Mode</span>
+        </button>
+      </header>
+
+      <!-- Main Content -->
+      <main>
+        <section class="welcome-section">
+          <h2>Weather Forecast</h2>
+          <p>Check the weather conditions in your city</p>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+          <input type="text" id="cityInput" placeholder="Enter city name..." />
+          <button id="searchBtn">Search</button>
+        </section>
+
+        <p id="message" class="message"></p>
+
+        <!-- Current Weather -->
+        <section class="weather-card">
+          <div class="weather-location">
+            <div>
+              <h3 id="cityName">Paris</h3>
+              <p id="currentDate"><span id="day"></span>, <span id="currentMonth"></span> <span id="date"></span></p>
+            </div>
+
+            <span class="weather-icon" id="weatherIcon">☀️</span>
+          </div>
+
+          <div class="temperature-section">
+            <h1 id="temperature">32°</h1>
+            <p id="weatherCondition">Sunny</p>
+            <p class="feels-like">
+              Feels like <span id="feelsLike">34°C</span>
+            </p>
+          </div>
+
+          <div class="weather-details">
+            <div class="detail-card">
+              <span>💧</span>
+              <div>
+                <p>Humidity</p>
+                <h3 id="humidity">45%</h3>
+              </div>
+            </div>
+
+            <div class="detail-card">
+              <span>💨</span>
+              <div>
+                <p>Wind Speed</p>
+                <h3 id="windSpeed">12 km/h</h3>
+              </div>
+            </div>
+
+            <div class="detail-card">
+              <span>🌡️</span>
+              <div>
+                <p>Feels Like</p>
+                <h3 id="feelsLikeDetail">34°C</h3>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hourly Forecast -->
+        <section class="forecast-section">
+          <h2>Hourly Forecast</h2>
+
+          <div class="hourly-container">
+            <div class="forecast-card">
+              <p>Now</p>
+              <span>☀️</span>
+              <h3>32°</h3>
+            </div>
+
+            <div class="forecast-card">
+              <p>12 PM</p>
+              <span>🌤️</span>
+              <h3>33°</h3>
+            </div>
+
+            <div class="forecast-card">
+              <p>1 PM</p>
+              <span>☀️</span>
+              <h3>34°</h3>
+            </div>
+
+            <div class="forecast-card">
+              <p>2 PM</p>
+              <span>⛅</span>
+              <h3>32°</h3>
+            </div>
+
+            <div class="forecast-card">
+              <p>3 PM</p>
+              <span>🌧️</span>
+              <h3>29°</h3>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7 Day Forecast -->
+        <section class="forecast-section">
+          <h2>7-Day Forecast</h2>
+
+          <div class="weekly-container">
+            <div class="weekly-card">
+              <p>Tuesday</p>
+              <span>☀️</span>
+              <h3>34°C</h3>
+            </div>
+
+            <div class="weekly-card">
+              <p>Wednesday</p>
+              <span>🌤️</span>
+              <h3>32°C</h3>
+            </div>
+
+            <div class="weekly-card">
+              <p>Thursday</p>
+              <span>🌧️</span>
+              <h3>28°C</h3>
+            </div>
+
+            <div class="weekly-card">
+              <p>Friday</p>
+              <span>⛅</span>
+              <h3>30°C</h3>
+            </div>
+
+            <div class="weekly-card">
+              <p>Saturday</p>
+              <span>☀️</span>
+              <h3>35°C</h3>
+            </div>
+
+            <div class="weekly-card">
+              <p>Sunday</p>
+              <span>🌤️</span>
+              <h3>33°C</h3>
+            </div>
+
+            <div class="weekly-card">
+              <p>Monday</p>
+              <span>☀️</span>
+              <h3>34°C</h3>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Weatherly © 2026 | Powered by Open-Meteo</p>
+      </footer>
+    </div>
+
+    <script src="srcipt.js"></script>
+  </body>
+</html>

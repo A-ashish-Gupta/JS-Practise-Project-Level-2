@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore GitHub developer profiles, repositories and statistics.">
+    <title>GitHub Developer Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">GH</div>
+                <div>
+                    <h2>DevExplorer</h2>
+                    <span>GitHub Analytics</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">☀</button>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="github-link">
+                    GitHub ↗
+                </a>
+            </div>
+        </header>
+
+        <main>
+
+            <section class="hero">
+                <div>
+                    <span class="eyebrow">DEVELOPER INTELLIGENCE</span>
+                    <h1>Explore Developer <span>Profiles.</span></h1>
+                    <p>Discover developers, explore repositories and analyze coding activity.</p>
+                </div>
+
+                <form id="searchForm" class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="text"
+                        id="usernameInput"
+                        placeholder="Enter GitHub username..."
+                        autocomplete="off"
+                        aria-label="GitHub username"
+                    >
+                    <button type="submit" id="searchBtn">Search →</button>
+                </form>
+
+                <p id="errorMessage" class="error-message" role="alert"></p>
+            </section>
+
+            <div id="loadingIndicator" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Fetching developer profile...</p>
+            </div>
+
+            <section id="dashboard" class="dashboard hidden">
+
+                <!-- Profile -->
+                <section class="profile-card card">
+                    <div class="profile-main">
+                        <img id="profileAvatar" src="" alt="Developer avatar">
+
+                        <div class="profile-info">
+                            <span class="status-label">● DEVELOPER PROFILE</span>
+                            <h2 id="profileName">Developer Name</h2>
+                            <p id="profileUsername">@username</p>
+                            <p id="profileBio">Developer bio</p>
+
+                            <div class="profile-meta">
+                                <span id="profileLocation">📍 Location</span>
+                                <span id="profileJoined">📅 Joined date</span>
+                                <a id="profileLink" href="#" target="_blank" rel="noopener noreferrer">
+                                    View GitHub ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div>
+                            <span>Repositories</span>
+                            <strong id="repoCount">0</strong>
+                        </div>
+                        <div>
+                            <span>Followers</span>
+                            <strong id="followersCount">0</strong>
+                        </div>
+                        <div>
+                            <span>Following</span>
+                            <strong id="followingCount">0</strong>
+                        </div>
+                        <div>
+                            <span>Public Gists</span>
+                            <strong id="gistCount">0</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Overview -->
+                <section class="section-heading">
+                    <div>
+                        <span class="eyebrow">OVERVIEW</span>
+                        <h2>Developer Insights</h2>
+                    </div>
+                </section>
+
+                <section class="stats-grid">
+                    <div class="card metric-card">
+                        <span>Total Stars</span>
+                        <strong id="totalStars">0</strong>
+                        <small>Across public repositories</small>
+                    </div>
+
+                    <div class="card metric-card">
+                        <span>Total Forks</span>
+                        <strong id="totalForks">0</strong>
+                        <small>Across public repositories</small>
+                    </div>
+
+                    <div class="card metric-card">
+                        <span>Public Repositories</span>
+                        <strong id="totalRepos">0</strong>
+                        <small>Repositories discovered</small>
+                    </div>
+                </section>
+
+                <!-- Repositories -->
+                <section class="content-grid">
+
+                    <div class="card repositories-section">
+                        <div class="section-title">
+                            <div>
+                                <span class="eyebrow">DEVELOPER WORK</span>
+                                <h2>Popular Repositories</h2>
+                            </div>
+                            <span id="repoTotalLabel">0 repositories</span>
+                        </div>
+
+                        <div id="repositoriesContainer" class="repositories-container">
+                            <p class="empty-state">Repositories will appear here.</p>
+                        </div>
+                    </div>
+
+                    <div class="card languages-section">
+                        <div class="section-title">
+                            <div>
+                                <span class="eyebrow">TECH STACK</span>
+                                <h2>Languages</h2>
+                            </div>
+                        </div>
+
+                        <div id="languagesContainer">
+                            <p class="empty-state">Language statistics will appear here.</p>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Additional Insights -->
+                <section class="card activity-section">
+                    <div class="section-title">
+                        <div>
+                            <span class="eyebrow">ACTIVITY</span>
+                            <h2>Developer Activity</h2>
+                        </div>
+                    </div>
+
+                    <div id="activityContainer">
+                        <p class="empty-state">
+                            Activity insights will appear here.
+                        </p>
+                    </div>
+                </section>
+
+            </section>
+
+            <section id="welcomeSection" class="welcome-section">
+                <div class="welcome-icon">⌘</div>
+                <h2>Discover GitHub Developers</h2>
+                <p>Search for any GitHub username to explore their developer profile and repositories.</p>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Built with JavaScript & GitHub REST API</p>
+            <p>Developer Explorer © 2026</p>
+        </footer>
+
+    </div>
+
+    <script src="srcipt.js" defer></script>
+</body>
+</html>
